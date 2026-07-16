@@ -7,27 +7,27 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.LocationOn
+import androidx.compose.material.icons.filled.Menu
+import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Phone
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.myapplication.ui.theme.MyApplicationTheme
 
 class MainActivity : ComponentActivity() {
@@ -37,102 +37,167 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             MyApplicationTheme {
-                Scaffold { innerPadding ->
-                    BusinessCard(
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+                ProfileScreen()
             }
         }
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun BusinessCard(
-    modifier: Modifier = Modifier
-) {
-    Box(
-        modifier = modifier
-            .fillMaxSize()
-            .background(
-                Brush.verticalGradient(
-                    colors = listOf(
-                        Color(0xFF4A90E2),
-                        Color(0xFF6DD5FA)
-                    )
-                )
-            ),
-        contentAlignment = Alignment.Center
-    ) {
+fun ProfileScreen() {
 
-        Card(
+    Scaffold(
+
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text("My Profile")
+                },
+
+                navigationIcon = {
+                    IconButton(onClick = {}) {
+                        Icon(Icons.Default.Menu, null)
+                    }
+                },
+
+                actions = {
+                    IconButton(onClick = {}) {
+                        Icon(Icons.Default.MoreVert, null)
+                    }
+                }
+            )
+        },
+
+        floatingActionButton = {
+            FloatingActionButton(onClick = { }) {
+                Icon(Icons.Default.Add, null)
+            }
+        }
+
+    ) { innerPadding ->
+
+        Column(
+
             modifier = Modifier
-                .fillMaxWidth(0.88f)
-                .padding(16.dp),
-            shape = RoundedCornerShape(24.dp),
-            elevation = CardDefaults.cardElevation(defaultElevation = 10.dp)
+                .padding(innerPadding)
+                .fillMaxSize()
+                .padding(20.dp),
+
+            horizontalAlignment = Alignment.CenterHorizontally
+
         ) {
 
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(24.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
+            Box {
 
                 Image(
                     painter = painterResource(R.drawable.profile_photo),
-                    contentDescription = "Profile Photo",
+                    contentDescription = null,
+
                     modifier = Modifier
                         .size(130.dp)
                         .clip(CircleShape)
-                        .border(3.dp, Color.White, CircleShape)
+                        .border(
+                            3.dp,
+                            MaterialTheme.colorScheme.primary,
+                            CircleShape
+                        )
                 )
 
-                Spacer(modifier = Modifier.height(18.dp))
-
-                Text(
-                    text = "Jerhyme Maraginot",
-                    fontSize = 30.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = Color(0xFF1565C0)
+                Box(
+                    modifier = Modifier
+                        .size(18.dp)
+                        .align(Alignment.BottomEnd)
+                        .clip(CircleShape)
+                        .background(Color.Green)
                 )
+            }
 
-                Text(
-                    text = "BSIT Student",
-                    fontSize = 18.sp,
-                    color = Color.Gray
-                )
+            Spacer(modifier = Modifier.height(18.dp))
 
-                Spacer(modifier = Modifier.height(24.dp))
+            Text(
+                text = "Jerhyme Maraginot",
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Bold
+            )
 
-                ContactRow(
-                    icon = Icons.Default.Phone,
-                    label = "09658838775"
-                )
+            Text(
+                text = "BSIT Student",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
 
-                ContactRow(
-                    icon = Icons.Default.Email,
-                    label = "jerhymem@gmail.com"
-                )
+            Spacer(modifier = Modifier.height(24.dp))
 
-                ContactRow(
-                    icon = Icons.Default.LocationOn,
-                    label = "Bukidnon, Philippines"
-                )
-
-                Spacer(modifier = Modifier.height(24.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
 
                 Button(
-                    onClick = { },
-                    modifier = Modifier
-                        .fillMaxWidth(0.7f)
-                        .height(50.dp),
-                    shape = RoundedCornerShape(25.dp)
+                    onClick = {},
+                    modifier = Modifier.weight(1f)
                 ) {
-                    Text(
-                        text = "Contact Me",
-                        fontSize = 18.sp
+                    Text("Follow")
+                }
+
+                OutlinedButton(
+                    onClick = {},
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Text("Message")
+                }
+            }
+
+            Spacer(modifier = Modifier.height(24.dp))
+
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(16.dp)
+            ) {
+
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(20.dp),
+
+                    horizontalArrangement = Arrangement.SpaceEvenly
+                ) {
+
+                    StatItem("1B", "Followers")
+                    StatItem("1B", "Following")
+                    StatItem("1M", "Posts")
+                }
+            }
+
+            Spacer(modifier = Modifier.height(20.dp))
+
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(16.dp)
+            ) {
+
+                Column(
+                    modifier = Modifier.padding(16.dp)
+                ) {
+
+                    ContactItem(
+                        Icons.Default.Phone,
+                        "09658838775"
+                    )
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    ContactItem(
+                        Icons.Default.Email,
+                        "jerhymem@gmail.com"
+                    )
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    ContactItem(
+                        Icons.Default.LocationOn,
+                        "Bukidnon, Philippines"
                     )
                 }
             }
@@ -141,44 +206,56 @@ fun BusinessCard(
 }
 
 @Composable
-fun ContactRow(
-    icon: ImageVector,
+fun StatItem(
+    number: String,
     label: String
 ) {
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(vertical = 6.dp)
-            .clickable { },
-        shape = RoundedCornerShape(14.dp),
-        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
+
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
 
-        Row(
-            modifier = Modifier.padding(14.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
+        Text(
+            text = number,
+            style = MaterialTheme.typography.titleLarge,
+            fontWeight = FontWeight.Bold
+        )
 
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = Color(0xFF1565C0)
-            )
+        Text(
+            text = label,
+            style = MaterialTheme.typography.bodyMedium
+        )
+    }
+}
 
-            Spacer(modifier = Modifier.width(12.dp))
+@Composable
+fun ContactItem(
+    icon: ImageVector,
+    text: String
+) {
 
-            Text(
-                text = label,
-                fontSize = 16.sp
-            )
-        }
+    Row(
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+
+        Icon(
+            imageVector = icon,
+            contentDescription = null
+        )
+
+        Spacer(modifier = Modifier.width(8.dp))
+
+        Text(
+            text = text,
+            style = MaterialTheme.typography.bodyLarge
+        )
     }
 }
 
 @Preview(showBackground = true)
 @Composable
-fun BusinessCardPreview() {
+fun ProfilePreview() {
     MyApplicationTheme {
-        BusinessCard()
+        ProfileScreen()
     }
 }
