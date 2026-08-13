@@ -49,6 +49,12 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
 
+    val lifecycleVersion = "2.10.0"
+    // Lets you call viewModel() inside a Composable
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:$lifecycleVersion")
+    // Lets you use collectAsStateWithLifecycle()
+    implementation("androidx.lifecycle:lifecycle-runtime-compose:$lifecycleVersion")
+
     implementation("androidx.compose.material:material-icons-extended")
 
     testImplementation(libs.junit)
