@@ -5,6 +5,7 @@ plugins {
 
 android {
     namespace = "com.example.myapplication"
+
     compileSdk {
         version = release(37) {
             minorApiLevel = 1
@@ -41,6 +42,7 @@ android {
 
 dependencies {
     implementation(platform(libs.androidx.compose.bom))
+
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.ui)
@@ -49,19 +51,26 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
 
+    // ViewModel inside Composables
     val lifecycleVersion = "2.10.0"
-    // Lets you call viewModel() inside a Composable
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:$lifecycleVersion")
-    // Lets you use collectAsStateWithLifecycle()
+
+    // collectAsStateWithLifecycle()
     implementation("androidx.lifecycle:lifecycle-runtime-compose:$lifecycleVersion")
 
+    // Navigation Compose
+    implementation("androidx.navigation:navigation-compose:2.9.8")
+
+    // Material Icons
     implementation("androidx.compose.material:material-icons-extended")
 
     testImplementation(libs.junit)
+
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
+
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
 }
